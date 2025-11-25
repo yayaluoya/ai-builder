@@ -1,3 +1,4 @@
+import { Command } from 'commander'
 import Koa from 'koa'
 import KoaStatic from 'koa-static'
 import KoaMount from 'koa-mount'
@@ -6,6 +7,20 @@ import { ServerPort, ContentRecommendationWebName } from '@ai-builder/shared/con
 import path from 'path'
 import fs from 'fs'
 import { getPackagesPath } from './pathManager.js'
+import { handleBilibiliRecommend } from './crawlers/bilibili.js'
+import { loadConfig } from './config/index.js'
+
+// 使用 commander 解析命令行参数
+const program = new Command()
+program.option('-e, --env <env>', '环境类型 (dev, prod, test, local)', 'dev').parse(process.argv)
+
+const options = program.opts()
+const env = options.env || 'dev'
+
+// 加载环境配置
+console.log(`正在加载环境配置: ${env}`)
+const envConfig = loadConfig(env)
+console.log('环境配置加载完成', envConfig)
 
 const app = new Koa()
 
@@ -33,6 +48,16 @@ app.use(
   KoaMount(`/${ContentRecommendationWebName}`, KoaStatic(webDistPath, { index: 'index.html' }))
 )
 
+// 爬虫相关接口路由
+app.use(async (ctx, next) => {
+  // Bilibili 推荐内容接口
+  if (ctx.path === '/api/bilibili/recommend') {
+    await handleBilibiliRecommend(ctx, envConfig.BILIBILI_TOKEN)
+    return
+  }
+  await next()
+})
+
 // response
 app.use(async (ctx) => {
   ctx.body = 'Hello World'
@@ -40,6 +65,7 @@ app.use(async (ctx) => {
 
 app.listen(ServerPort, () => {
   console.log(`Server running at http://127.0.0.1:${ServerPort}/`)
+  console.log(`环境: ${env}`)
   console.log('From shared package:', SHARED_CONSTANT)
   console.log('From shared package:', sharedFunction())
 })

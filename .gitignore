@@ -1,5 +1,11 @@
+# Dependencies
 node_modules
-.env
+
+# Build
 .turbo
 dist
 dist-*
+
+# Environment variables
+.env.local
+.env.*.local

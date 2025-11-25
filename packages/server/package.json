@@ -3,8 +3,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"tsc --watch\" \"nodemon dist/index.js\"",
-    "build": "tsc"
+    "dev": "concurrently \"tsc --watch\" \"nodemon dist/index.js --env=dev\"",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "start:dev": "node dist/index.js --env=dev",
+    "start:prod": "node dist/index.js --env=prod",
+    "start:test": "node dist/index.js --env=test",
+    "start:local": "node dist/index.js --env=local"
   },
   "license": "MIT",
   "devDependencies": {
@@ -20,6 +25,9 @@
     "@types/koa": "^3.0.1",
     "@types/koa-mount": "^4.0.5",
     "@types/koa-static": "^4.0.4",
+    "axios": "^1.13.2",
+    "commander": "^14.0.2",
+    "dotenv": "^17.2.3",
     "koa": "^3.1.1",
     "koa-mount": "^4.2.0",
     "koa-static": "^5.0.0"
