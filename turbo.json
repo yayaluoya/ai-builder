@@ -5,19 +5,24 @@
       "dependsOn": [
         "@ai-builder/shared#build"
       ],
-      "cache": false
+      "cache": false,
+      "persistent": true
     },
     "build": {
       "dependsOn": [
         "^build"
       ],
-      "cache": false
+      "cache": true,
+      "outputs": [
+        "dist/**"
+      ]
     },
     "start": {
       "dependsOn": [
         "^start"
       ],
-      "cache": false
+      "cache": false,
+      "persistent": true
     }
   }
 }
