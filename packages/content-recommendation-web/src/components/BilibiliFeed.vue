@@ -20,7 +20,7 @@
         @click="openVideo(video.uri)"
       >
         <div class="video-thumbnail-small">
-          <img :src="video.pic" :alt="video.title" />
+          <img :src="getCoverUrl(video.pic)" :alt="video.title" />
           <div class="duration-small">{{ formatDuration(video.duration) }}</div>
         </div>
         <div class="video-content">
@@ -46,7 +46,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import { getBilibiliRecommend } from '../api/bilibili'
+import { getBilibiliRecommend, API_BASE_URL } from '../api/bilibili'
 import type { BilibiliVideo } from '@ai-builder/shared/types/index'
 
 const videos = ref<BilibiliVideo[]>([])
@@ -111,6 +111,11 @@ const formatDuration = (duration: string): string => {
     return `${minutes}:${secs.toString().padStart(2, '0')}`
   }
   return duration
+}
+
+const getCoverUrl = (url: string): string => {
+  if (!url) return ''
+  return `${API_BASE_URL}/api/bilibili/cover?url=${encodeURIComponent(url)}`
 }
 
 onMounted(async () => {

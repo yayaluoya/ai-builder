@@ -8,6 +8,7 @@ import path from 'path'
 import fs from 'fs'
 import { getPackagesPath } from './pathManager.js'
 import { handleBilibiliRecommend } from './crawlers/bilibili.js'
+import { handleBilibiliCoverProxy } from './proxy/bilibiliCoverProxy.js'
 import { loadConfig } from './config/index.js'
 
 // 使用 commander 解析命令行参数
@@ -53,6 +54,11 @@ app.use(async (ctx, next) => {
   // Bilibili 推荐内容接口
   if (ctx.path === '/api/bilibili/recommend') {
     await handleBilibiliRecommend(ctx, envConfig.BILIBILI_TOKEN)
+    return
+  }
+  // Bilibili 封面代理
+  if (ctx.path === '/api/bilibili/cover') {
+    await handleBilibiliCoverProxy(ctx)
     return
   }
   await next()

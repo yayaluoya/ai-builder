@@ -2,7 +2,7 @@ import axios from 'axios'
 import type { BilibiliVideo } from '@ai-builder/shared/types/index'
 import { ServerPort } from '@ai-builder/shared/constants/port'
 
-const API_BASE_URL = `http://127.0.0.1:${ServerPort}`
+export const API_BASE_URL = `http://127.0.0.1:${ServerPort}`
 
 export interface BilibiliRecommendResponse {
   code: number
