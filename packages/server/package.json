@@ -1,0 +1,27 @@
+{
+  "name": "@ai-builder/server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"tsc --watch\" \"nodemon dist/index.js\"",
+    "build": "tsc"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@ai-builder/configuration": "workspace:*",
+    "@types/node": "^22.19.1",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "@ai-builder/shared": "workspace:*",
+    "@types/koa": "^3.0.1",
+    "@types/koa-mount": "^4.0.5",
+    "@types/koa-static": "^4.0.4",
+    "koa": "^3.1.1",
+    "koa-mount": "^4.2.0",
+    "koa-static": "^5.0.0"
+  }
+}
