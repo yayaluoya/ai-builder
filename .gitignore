@@ -9,3 +9,6 @@ dist-*
 # Environment variables
 .env.local
 .env.*.local
+
+# Data files
+packages/server/data/
